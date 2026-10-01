@@ -1,7 +1,7 @@
 <Project>
 
     <PropertyGroup>
-        <Version>8.0.5</Version>
+        <Version>v8.0.5-testpre</Version>
     </PropertyGroup>
 
     <PropertyGroup>
