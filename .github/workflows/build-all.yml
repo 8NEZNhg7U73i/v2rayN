@@ -7,7 +7,7 @@ on:
         required: false
         type: string
 
-permissions: 
+permissions:
   actions: write
   contents: write
 
@@ -23,7 +23,6 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-
       - name: Trigger build windows
         if: inputs.release_tag != ''
         run: |
@@ -32,7 +31,7 @@ jobs:
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
             https://api.github.com/repos/${{ github.repository }}/actions/workflows/build-windows.yml/dispatches \
             -d "{
-              \"ref\": \"master\",
+              \"ref\": \"${{ github.ref_name }}\",
               \"inputs\": {
                 \"release_tag\": \"${{ inputs.release_tag }}\"
               }
@@ -46,7 +45,7 @@ jobs:
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
             https://api.github.com/repos/${{ github.repository }}/actions/workflows/build-linux.yml/dispatches \
             -d "{
-              \"ref\": \"master\",
+              \"ref\": \"${{ github.ref_name }}\",
               \"inputs\": {
                 \"release_tag\": \"${{ inputs.release_tag }}\"
               }
@@ -60,7 +59,7 @@ jobs:
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
             https://api.github.com/repos/${{ github.repository }}/actions/workflows/build-osx.yml/dispatches \
             -d "{
-              \"ref\": \"master\",
+              \"ref\": \"${{ github.ref_name }}\",
               \"inputs\": {
                 \"release_tag\": \"${{ inputs.release_tag }}\"
               }
@@ -74,12 +73,12 @@ jobs:
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
             https://api.github.com/repos/${{ github.repository }}/actions/workflows/build-windows-desktop.yml/dispatches \
             -d "{
-              \"ref\": \"master\",
+              \"ref\": \"${{ github.ref_name }}\",
               \"inputs\": {
                 \"release_tag\": \"${{ inputs.release_tag }}\"
               }
             }"
-            
+
       - name: Trigger build windows x86
         if: inputs.release_tag != ''
         run: |
@@ -88,7 +87,7 @@ jobs:
             -H "Authorization: token ${{ secrets.GITHUB_TOKEN }}" \
             https://api.github.com/repos/${{ github.repository }}/actions/workflows/build-windows-x86.yml/dispatches \
             -d "{
-              \"ref\": \"master\",
+              \"ref\": \"${{ github.ref_name }}\",
               \"inputs\": {
                 \"release_tag\": \"${{ inputs.release_tag }}\"
               }
