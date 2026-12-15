@@ -156,13 +156,13 @@ jobs:
           python-version: '3.x'
       - name: Restore WebAPI
         shell: pwsh
-        run: dotnet restore v2rayN/v2rayN.WebAPI/v2rayN.WebAPI.csproj
+        run: dotnet restore -v:diag -bl:restore.binlog --no-cache --force v2rayN/v2rayN.WebAPI/v2rayN.WebAPI.csproj
       - name: Restore WebAPI.Tests
         shell: pwsh
-        run: dotnet restore v2rayN/v2rayN.WebAPI/Tests/v2rayN.WebAPI.Tests.csproj
+        run: dotnet restore -v:diag -bl:restore.binlog --no-cache --force v2rayN/v2rayN.WebAPI/Tests/v2rayN.WebAPI.Tests.csproj
       - name: Restore ServiceLib.Tests
         shell: pwsh
-        run: dotnet restore v2rayN/ServiceLib.Tests/ServiceLib.Tests.csproj
+        run: dotnet restore -v:diag -bl:restore.binlog --no-cache --force v2rayN/ServiceLib.Tests/ServiceLib.Tests.csproj
       - name: Build WebAPI
         shell: pwsh
         run: dotnet build v2rayN/v2rayN.WebAPI/v2rayN.WebAPI.csproj --configuration Release --no-restore
@@ -338,13 +338,13 @@ jobs:
           python-version: '3.x'
       - name: Restore WebAPI
         shell: pwsh
-        run: dotnet restore v2rayN/v2rayN.WebAPI/v2rayN.WebAPI.csproj
+        run: dotnet restore -v:diag -bl:restore.binlog --no-cache --force v2rayN/v2rayN.WebAPI/v2rayN.WebAPI.csproj
       - name: Restore WebAPI.Tests
         shell: pwsh
-        run: dotnet restore v2rayN/v2rayN.WebAPI/Tests/v2rayN.WebAPI.Tests.csproj
+        run: dotnet restore -v:diag -bl:restore.binlog --no-cache --force v2rayN/v2rayN.WebAPI/Tests/v2rayN.WebAPI.Tests.csproj
       - name: Restore ServiceLib.Tests
         shell: pwsh
-        run: dotnet restore v2rayN/ServiceLib.Tests/ServiceLib.Tests.csproj
+        run: dotnet restore -v:diag -bl:restore.binlog --no-cache --force v2rayN/ServiceLib.Tests/ServiceLib.Tests.csproj
       - name: Build WebAPI
         shell: pwsh
         run: dotnet build v2rayN/v2rayN.WebAPI/v2rayN.WebAPI.csproj --configuration Release --no-restore

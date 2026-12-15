@@ -40,7 +40,7 @@ jobs:
         run: |
           echo "Before:"
           dotnet --list-sdks
-          
+
           dotnet --list-sdks | % {
             $_ -match '^\S+\s+\[(.+)\]$' > $null
             $d = Join-Path $Matches[1] $_.Split()[0]
@@ -61,7 +61,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
 
-          dotnet restore "${{ matrix.project }}" -r win-x86
+          dotnet restore -v:diag -bl:restore.binlog --no-cache --force "${{ matrix.project }}" -r win-x86
 
           dotnet publish "${{ matrix.project }}" `
             -c Release `

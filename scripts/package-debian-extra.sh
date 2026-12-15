@@ -680,7 +680,7 @@ publish_binary() {
 
   dotnet clean "$PROJECT" -c Release
   rm -rf "$(dirname "$PROJECT")/bin/Release/net10.0" || true
-  dotnet restore "$PROJECT" \
+  dotnet restore -v:diag -bl:restore.binlog -nocache -force "$PROJECT" \
     -r "$rid" \
     --source "$NUGET_CACHE_DIR" \
     --source "https://api.nuget.org/v3/index.json"
