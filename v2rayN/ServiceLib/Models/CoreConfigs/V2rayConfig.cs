@@ -176,6 +176,8 @@ public class Outboundsettings4Ray
     public string? password { get; set; }
 
     public bool? uot { get; set; }
+
+    public int? testpre { get; set; }
 }
 
 public class WireguardPeer4Ray
