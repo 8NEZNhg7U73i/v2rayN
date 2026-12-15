@@ -151,6 +151,7 @@ public partial class CoreConfigV2rayService
                         outboundSettings.id = _node.Password;
                         outboundSettings.email = Global.UserEMail;
                         outboundSettings.encryption = protocolExtra.VlessEncryption;
+                        outboundSettings.testpre = _config.Mux4RayItem.Concurrency > _config.Mux4RayItem.XudpConcurrency ? _config.Mux4RayItem.Concurrency : _config.Mux4RayItem.XudpConcurrency;
 
                         if (protocolExtra.Flow.IsNullOrEmpty())
                         {
